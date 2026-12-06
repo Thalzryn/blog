@@ -1,17 +1,22 @@
+
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <title>关于 - 星巡者Thalzryn 观测日志</title>
-  <link rel="icon" href="favicon.ico" type="image/x-icon">
-  <link rel="icon" href="favicon-32x32.png" type="image/png" sizes="32x32">
-  <link rel="icon" href="favicon-48x48.png" type="image/png" sizes="48x48">
-  <link rel="icon" href="favicon-192x192.png" type="image/png" sizes="192x192">
-  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+  <link rel="icon" href="https://img.thalzryn.com/favicon/favicon.ico" type="image/x-icon">
+  <link rel="icon" href="https://img.thalzryn.com/favicon/favicon-32x32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="https://img.thalzryn.com/favicon/favicon-48x48.png" type="image/png" sizes="48x48">
+  <link rel="icon" href="https://img.thalzryn.com/favicon/favicon-192x192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="https://img.thalzryn.com/favicon/apple-touch-icon.png">
+
   <link rel="stylesheet" href="assets/css/main.css">
   <link rel="stylesheet" href="assets/css/comments.css">
 </head>
+
 <body>
 
   <nav>
@@ -20,37 +25,59 @@
 
   <main>
     <section class="bio">
-      <h1><a href="about.html" target="_blank" rel="noopener">留言板</a></h1>
+      <h1>
+        <a href="about.html" target="_blank" rel="noopener">留言板</a>
+      </h1>
+
       <p>欢迎留下你的想法！</p>
 
-<section class="comments-section">
-    <div class="comments-title">发表留言</div>
-    
-    <div class="comments-container">
-        <form id="comment-form" class="comment-form">
+      <section class="comments-section">
+        <div class="comments-title">发表留言</div>
+
+        <div class="comments-container">
+          <form id="comment-form" class="comment-form">
+
             <div class="form-group">
-                <input type="text" id="nickname" placeholder="昵称" required maxlength="20">
+              <input
+                type="text"
+                id="nickname"
+                placeholder="昵称"
+                required
+                maxlength="20"
+              >
             </div>
+
             <div class="form-group">
-                <textarea id="content" placeholder="撰写你的留言……" required maxlength="500" rows="4"></textarea>
+              <textarea
+                id="content"
+                placeholder="撰写你的留言……"
+                required
+                maxlength="500"
+                rows="4"
+              ></textarea>
             </div>
 
-            <!-- Turnstile 深色模式驗證框 -->
-            <div class="form-group">
-                <div class="cf-turnstile" data-sitekey="0x4AAAAAAEl7dZEyK-3daL0o" data-theme="dark"></div>
-            </div>
+            <button
+              type="submit"
+              id="submit-btn"
+              class="comment-submit-btn"
+            >
+              发送留言
+            </button>
 
-            <button type="submit" id="submit-btn" class="comment-submit-btn">发送留言</button>
-        </form>
+          </form>
 
-        <hr class="comment-divider">
+          <hr class="comment-divider">
 
-        <!-- 留言列表 -->
-        <div id="comments-list">
+          <div id="comments-list">
             <p class="comment-state-text">载入留言中……</p>
+          </div>
         </div>
-    </div>
-</section>
+      </section>
+    </section>
+  </main>
 
-<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
-<script src="assets/js/comments.js"></script>
+  <script src="assets/js/comments.js"></script>
+
+</body>
+</html>
