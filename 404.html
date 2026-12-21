@@ -2,41 +2,93 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>404 - 星巡者Thalzryn 观测日志</title>
-  <link rel="icon" href="favicon.ico" type="image/x-icon">
-  <link rel="icon" href="favicon-32x32.png" type="image/png" sizes="32x32">
-  <link rel="icon" href="favicon-48x48.png" type="image/png" sizes="48x48">
-  <link rel="icon" href="favicon-192x192.png" type="image/png" sizes="192x192">
-  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>404 · 页面不存在 | Thalzryn</title>
+  <style>[hidden] { display: none !important; }</style>
+  <meta name="robots" content="noindex">
+  <base href="/">
+  <script>
+    if (location.protocol === 'file:') document.querySelector('base').href = new URL('./', location.href);
+  </script>
+  <link rel="icon" href="https://img.thalzryn.com/favicon/favicon.ico" type="image/x-icon">
+  <link rel="icon" href="https://img.thalzryn.com/favicon/favicon-32x32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="https://img.thalzryn.com/favicon/favicon-48x48.png" type="image/png" sizes="48x48">
+  <link rel="icon" href="https://img.thalzryn.com/favicon/favicon-192x192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="https://img.thalzryn.com/favicon/apple-touch-icon.png">
   <link rel="stylesheet" href="assets/css/main.css">
-  <link rel="stylesheet" href="../assets/css/main.css">
 </head>
 <body>
-
-  <nav>
-    <a href="index.html">← 主页</a>
+<main class="terminal">
+  <header>Linux　tty2</header>
+  <div class="commands" aria-label="页面操作">
+    <a id="home" href="./"><b>cd ~</b>返回本站首页</a>
+    <button type="button" data-cmd="ls" hidden><b>ls</b>列出当前目录</button>
+    <button type="button" data-cmd="cd" hidden><b>cd &lt;name&gt;</b>进入指定目录</button>
+  </div>
+  <p>[guest@thalzryn /blog]$ <span id="request">GET</span></p>
+  <h1 style="font: bold 1.3em/1.5 var(--mono);color:var(--accent)">404 · 页面不存在</h1>
+  <p>请检查网址，或从下方目录继续浏览。</p>
+  <div id="listing">
+    <p>[guest@thalzryn /blog]$ ls</p>
+    <nav id="directory" aria-label="博客目录">
+    <a href="articles.html"><b>articles/</b> 文章 <small>全部文章</small></a>
+    <a href="category-lab.html"><b>lab/</b> 实验 <small>自制工具和娱乐项目</small></a>
   </nav>
-
-  <main>
-    <section class="bio">
-      <h1>404 Not Found</h1>
-      <p>信号中断或坐标不存在。</p>
-      <p>你似乎偏离了预定的观测航道，这片星域尚未被记录。</p>
-    </section>
-
-    <section class="section-block">
-      <h3 class="section-title">重定向建议</h3>
-      <ul class="categories">
-        <li>
-          <a href="index.html">
-            <h2>返回主页</h2>
-            <p>重新接入星巡者的观测日志。</p>
-          </a>
-        </li>
-      </ul>
-    </section>
-  </main>
-
+  </div>
+  <div id="feedback" role="status"></div>
+  <form id="prompt" hidden>
+    <label for="command">[guest@thalzryn /blog]$</label>
+    <span class="entry">
+      <input id="command" aria-label="输入命令" placeholder=" " autocomplete="off"
+             autocapitalize="off" spellcheck="false" enterkeyhint="go">
+      <span class="cursor" aria-hidden="true"></span>
+    </span>
+  </form>
+</main>
+<script>
+(() => {
+  const input = document.querySelector('#command');
+  const home = document.querySelector('#home');
+  const feedback = document.querySelector('#feedback');
+  const listing = document.querySelector('#listing');
+  const paths = new Map();
+  const local = location.protocol === 'file:';
+  if (local) home.href = 'index.html';
+  let path = local ? '/404.html' : location.pathname;
+  try { path = decodeURI(path); } catch {}
+  document.querySelector('#request').textContent = 'GET ' + path;
+  for (const a of listing.querySelectorAll('a')) {
+    if (local && a.getAttribute('href') === 'about.html') a.href = 'https://blog.thalzryn.com/about.html';
+    paths.set(a.querySelector('b').textContent.slice(0, -1), a.href);
+  }
+  function run(cmd) {
+    feedback.textContent = '';
+    if (cmd === 'ls' || cmd === 'cd') {
+      listing.scrollIntoView({block: 'nearest'});
+      listing.querySelector('a').focus({preventScroll:true});
+      return;
+    }
+    const match = cmd.match(/^cd\s+(.+)$/);
+    if (match) {
+      const name = match[1].replace(/^\.?\//, '').replace(/\/$/, '');
+      if (['~', '..', '', '.'].includes(name)) return location.assign(home.href);
+      if (paths.has(name)) return location.assign(paths.get(name));
+    }
+    feedback.textContent = '找不到该命令或目录，请点击上方目录名。';
+  }
+  for (const button of document.querySelectorAll('[data-cmd]')) {
+    button.hidden = false;
+    button.onclick = () => run(button.dataset.cmd);
+  }
+  input.form.hidden = false;
+  input.form.onsubmit = event => {
+    event.preventDefault();
+    const text = input.value.trim();
+    input.value = '';
+    if (text) run(text);
+  };
+  if (matchMedia('(pointer: fine)').matches) input.focus({preventScroll:true});
+})();
+</script>
 </body>
 </html>
