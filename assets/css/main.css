@@ -1,181 +1,162 @@
-/* ==========================================
-   1.全局
-   ========================================== */
+/* 全站基础样式 */
 :root {
-  --bg: #1a1a1a;
-  --text: #cccccc;
-  --muted: #666666;
-  --accent: #dddddd;
+  color-scheme: dark;
+  --bg: #0b0b0b;
+  --text: #ddd;
+  --muted: #aaa;
+  --accent: #ff4039;
+  --line: #393939;
+  --mono: "DejaVu Sans Mono", Consolas, "Liberation Mono", monospace;
 }
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
+* { box-sizing: border-box; }
 body {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang TC", sans-serif;
+  margin: 0;
   background: var(--bg);
   color: var(--text);
-  max-width: 580px;
-  margin: 80px auto;
-  padding: 0 24px;
-  line-height: 1.8;
-  -webkit-font-smoothing: antialiased;
+  font: 16px/1.6 var(--mono);
+  overflow-wrap: anywhere;
 }
+main { width: 90%; max-width: 960px; margin: 4vh auto 8vh; }
+a { color: inherit; text-underline-offset: .2em; }
+a:hover, a:focus-visible, ::selection { color: var(--bg); background: var(--text); }
+small, time { color: var(--muted); }
+img, video { max-width: 100%; height: auto; }
+pre, code, input, button, textarea, select { font: inherit; }
+pre, .scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+td, th { padding: .5em; text-align: left; border-bottom: 1px solid var(--line); }
 
-a {
-  color: var(--accent);
-  text-decoration: none;
-  transition: opacity 0.2s ease;
-}
+/* 文章可单独使用，无需加载终端脚本 */
+article { max-width: 72ch; margin: auto; line-height: 1.9; }
+article h1, article h2 { line-height: 1.4; margin-top: 1.5em; }
+article pre { background: #181818; padding: 1em; line-height: 1.5; }
+blockquote { margin-left: 0; padding-left: 1em; border-left: 3px solid var(--line); }
 
-a:hover {
-  opacity: 0.6;
-}
-
-nav {
-  margin-bottom: 60px;
-  font-weight: 500;
-}
-
-.section-block {
-  margin-top: 64px;
-}
-
-.section-title {
-  font-size: 0.85rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  color: var(--muted);
-  margin-bottom: 24px;
-}
-
-/* ==========================================
-   2.个人简介
-   ========================================== */
-.bio h1 {
-  font-size: 1.8rem;
-  font-weight: 600;
-  color: var(--text);
-  letter-spacing: -0.02em;
-  margin-bottom: 12px;
-}
-
-.bio h1 a.avatar-title {
-  color: var(--text);
-  text-decoration: none;
-}
-
-.bio h1 a.avatar-title:hover {
-  opacity: 0.8;
-}
-
-.bio p {
-  font-size: 0.98rem;
-  color: var(--muted);
-  line-height: 1.7;
-  margin-bottom: 8px;
-}
-
-.social-links {
-  margin-top: 20px;
-  display: flex;
-  gap: 20px;
-}
-
-.social-links a {
-  font-size: 0.9rem;
-  font-weight: 500;
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-
-/* ==========================================
-   3.友链
-   ========================================== */
-.friend-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px 20px;
-}
-
-.friend-links a {
-  font-size: 0.92rem;
-  color: var(--text);
-  border-bottom: 1px dashed var(--muted);
-  padding-bottom: 2px;
-}
-
-.friend-links a:hover {
-  color: var(--text);
-  border-bottom-color: var(--text);
-}
-
-/* ==========================================
-   4.分类选单
-   ========================================== */
-.categories {
-  list-style: none;
-}
-
-.categories li {
-  margin-bottom: 36px;
-}
-
-.categories li:last-child {
-  margin-bottom: 0;
-}
-
-.categories a {
+/* 文章插图和图注，不影响实验页面的卡图 */
+article img {
   display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 1.5em auto;
 }
-
-.categories h2 {
-  font-size: 1.25rem;
-  font-weight: 600;
-  color: var(--text);
-  margin-bottom: 4px;
-}
-
-.categories p {
-  font-size: 0.9rem;
+article figure { margin: 1.5em 0; }
+article figure img { margin: 0 auto; }
+article figcaption {
+  margin-top: .5em;
   color: var(--muted);
+  font-size: .875em;
+  text-align: center;
 }
 
-/* =========================
-   5.全站通用图片样式
-   ========================= */
+/* 终端 */
+.terminal { line-height: 1.45; }
+.terminal header, .prompt, .terminal nav { margin-bottom: 1em; }
+.terminal dl { display: grid; grid-template-columns: 10ch 1fr; margin: .5em 0 0; }
+.terminal dd { margin: 0; }
+.terminal nav a {
+  display: grid;
+  grid-template-columns: 11ch 15ch auto;
+  text-decoration: none;
+  padding: .4em 0;
+}
+.terminal nav a:hover small, .terminal nav a:focus small { color: inherit; }
 
-img {
-    display: block;
-    max-width: 100%;
-    height: auto;
-    margin: 1.2rem auto;
-
-    border: 1px solid var(--border, #333333);
-    border-radius: 4px;
-
-    background: var(--panel, #202020);
+/* Fastfetch */
+.fetch { display: flex; align-items: center; gap: 6%; margin: 0 0 1.4em; }
+.dragon {
+  margin: 0;
+  color: #fa3029;
+  font: bold min(1.34vw, 14px)/1.14 var(--mono);
+  font-variant-ligatures: none;
+}
+.identity strong, .identity dt { color: var(--accent); font-weight: bold; }
+.palette {
+  margin-top: 1em;
+  width: 20ch;
+  height: 1.4em;
+  background: linear-gradient(to right, #444 12.5%, #888 12.5% 25%, #ccc 25% 37.5%,
+    #fff 37.5% 50%, #800d0a 50% 62.5%, #ad1410 62.5% 75%, #da211b 75% 87.5%, var(--accent) 87.5%);
 }
 
-/* 图片说明 */
-figcaption {
-    margin-top: -0.6rem;
-    margin-bottom: 1.2rem;
+/* 输入行和空白处的方块光标 */
+#prompt:not([hidden]) { display: flex; gap: 1ch; scroll-margin: 3em; }
+.entry { flex: 1; position: relative; min-width: 0; }
+#command {
+  width: 100%; border: 0; padding: 0; outline: none;
+  background: transparent; color: inherit;
+}
+#command:placeholder-shown { caret-color: transparent; }
+#command:placeholder-shown + .cursor {
+  position: absolute; left: 0; top: .15em; width: 1ch; height: 1.15em;
+  background: var(--text); pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #command:focus + .cursor { animation: blink 1.2s steps(2, jump-none) infinite; }
+  @keyframes blink { to { opacity: 0; } }
+}
 
-    color: var(--muted, #777777);
-    font-size: 0.85rem;
+@media (max-width: 740px) {
+  .terminal { font-size: 14px; line-height: 1.35; margin-top: 1.2em; }
+  .fetch { display: block; margin-bottom: 1em; }
+  #command { font-size: 16px; }
+  .dragon { font-size: min(2.5vw, 9px); margin-bottom: 1.5em; }
+  .terminal nav a { grid-template-columns: 11ch auto; }
+  .terminal nav small { grid-column: 2; }
+  .terminal dl { grid-template-columns: 9ch 1fr; }
+  #prompt:not([hidden]) { flex-wrap: wrap; }
+  .entry { min-width: 11ch; }
+}
+
+@media (max-width: 740px) and (max-height: 710px) {
+  .terminal { line-height: 1.25; margin-top: .6em; }
+  .dragon { font-size: 7px; margin-bottom: 1em; }
+  .terminal .prompt { margin-bottom: .65em; }
+}
+
+/* 可点击命令，与终端输出分开，清屏后仍可操作 */
+.commands, .reader-back {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+.commands {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 25ch), 1fr));
+  gap: 0 1em;
+  margin: 1em 0;
+}
+.commands button, .commands a {
+  text-decoration: none;
+  display: grid;
+  grid-template-columns: 11ch auto;
+  align-items: center;
+  padding: .45em .25em;
+  font: inherit;
+  background: transparent;
+  border: 0;
+  color: var(--muted);
+  text-align: left;
+  cursor: pointer;
+}
+.commands b { color: var(--text); }
+.commands > :hover, .commands > :focus-visible {
+  color: var(--bg);
+  background: var(--text);
+}
+.commands > :hover b, .commands > :focus-visible b { color: inherit; }
+@media (pointer: coarse) {
+  .commands > * { min-height: 44px; }
+}
+
+@media (max-width: 740px), (max-height: 520px) {
+  .commands { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; }
+  .commands button, .commands a {
+    grid-template-columns: 1fr;
+    padding: .3em 0;
     text-align: center;
-}
-
-/* 图片链接 */
-a:has(img) {
-    text-decoration: none;
-}
-
-/* 图片悬停 */
-img:hover {
-    border-color: #555555;
+    font-size: 12px;
+  }
+  .commands b { white-space: nowrap; }
 }

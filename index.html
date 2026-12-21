@@ -2,64 +2,86 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>星巡者Thalzryn 观测日志</title>
-  <link rel="icon" href="favicon.ico" type="image/x-icon">
-  <link rel="icon" href="favicon-32x32.png" type="image/png" sizes="32x32">
-  <link rel="icon" href="favicon-48x48.png" type="image/png" sizes="48x48">
-  <link rel="icon" href="favicon-192x192.png" type="image/png" sizes="192x192">
-  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>观测日志 · Thalzryn</title>
+  <meta name="description" content="星巡者 Thalzryn 的个人博客，收录文章和实验项目。">
+  <link rel="icon" href="https://img.thalzryn.com/favicon/favicon.ico" type="image/x-icon">
+  <link rel="icon" href="https://img.thalzryn.com/favicon/favicon-32x32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="https://img.thalzryn.com/favicon/favicon-48x48.png" type="image/png" sizes="48x48">
+  <link rel="icon" href="https://img.thalzryn.com/favicon/favicon-192x192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="https://img.thalzryn.com/favicon/apple-touch-icon.png">
   <link rel="stylesheet" href="assets/css/main.css">
+  <script defer src="assets/js/blog.js"></script>
 </head>
-<body>
+<body data-mode="blog">
+<main class="terminal">
+  <header>Linux　tty2</header>
+  <div id="output" role="log" aria-label="终端记录" aria-live="polite"></div>
 
-  <nav>
-    <a href="index.html">星巡者</a>
+  <nav aria-label="返回上一级目录">
+    <a class="parent-link" href="https://thalzryn.com/"><b>cd ..</b> 返回上一级目录</a>
   </nav>
+  <form id="prompt" hidden>
+    <label for="command">[guest@thalzryn /blog]$</label>
+    <span class="entry">
+      <input id="command" aria-label="输入命令" placeholder=" " autocomplete="off"
+             autocapitalize="off" spellcheck="false" enterkeyhint="go">
+      <span class="cursor" aria-hidden="true"></span>
+    </span>
+  </form>
 
-  <main>
-    <section class="bio">
-      <h1><a href="about.html" target="_blank" rel="noopener">Thalzryn</a></h1>
-      <p>游弋于星海中的巨兽视角。</p>
-
-    <div class="social-links">
-        <a href="https://github.com/Thalzryn" target="_blank" rel="noopener">Github</a>
-        <a href="https://steamcommunity.com/id/thalzryn/" target="_blank" rel="noopener">Steam</a>
-        <a href="steam-library.html" target="_blank" rel="noopener">Steam自用游戏统计</a>
+  <template id="fastfetch">
+    <div class="fetch">
+      <pre class="dragon" role="img" aria-label="红龙字符画">                     .      :#
+                     +%*:    @.
+                      +@@@*  +@::.
+                     ...%@@@+ :%##.
+       ..::++**##%%@%%%%%@@@@@*#+*@+::   .....
+ .:*#%%%@@@@@@@@@@@@@@@@@@@@@@@###%%*%*%*:::.
+.:::.::+*#%@@@@@@@@@@@@@@@@@@@@@@@%@%@@@@.
+     .:+#@@@@@@@@@@@%*%@@@%##@%@@%@@@@#.%#
+     :#%@@@@@@@@@@%.  ::%.  :**@@.%%  .:.*.
+   +#%**@@@@@@@@@%      .  .. ..   :.
+  ++.  +@@@@@@@@@%
+       :@@@@@@@@@@#.
+        #@@@@@@@@@@@%*++++++** .
+         %%*@@@@@@@@@@@@@@@@@#.* :@.
+          #.:#@@@@%%@@@@@@@@@@@@.%@
+           .  .:*##+:...:+#@@@@@@@@*:
+                          .@@@@@@@@*@.
+               .         .%@@@@@@@@::
+               ##.       :::@@@@@@++:
+               .%@@%#***++*@@@@@@@*
+   .:+++++::::+++%@@@@@@@@@@@@*#@.+#
+     .:+*#%%@@@@@@@@@@@@@@@#+. *.  #+
+             :::+#@@@@@%#+         :.
+             :#@@@@%#+.</pre>
+      <div class="identity">
+        <strong>thalzryn@blog.thalzryn.com</strong>
+        <div aria-hidden="true">--------------------------</div>
+        <dl>
+          <dt>Name:</dt>     <dd>观测日志</dd>
+          <dt>Author:</dt>   <dd>Thalzryn</dd>
+          <dt>Type:</dt>     <dd>Personal Blog</dd>
+          <dt>Hosting:</dt>  <dd>Cloudflare Pages</dd>
+          <dt>CDN:</dt>      <dd>Cloudflare</dd>
+          <dt>Theme:</dt>    <dd>Terminal</dd>
+          <dt>Locale:</dt>   <dd>zh-CN.UTF-8</dd>
+        </dl>
+        <div class="palette" aria-hidden="true"></div>
       </div>
-    </section>
+    </div>
+  </template>
 
-    <section class="section-block">
-      <h3 class="section-title">友链</h3>
-      <div class="friend-links">
-        <a href="https://www.sewersld.com/" target="_blank" rel="noopener">sewersld的神秘温暖小窝</a>
-        <a href="https://ambitionmjl9201.github.io/" target="_blank" rel="noopener">吾之野望的Blog</a>
-      </div>
-    </section>
 
-  <section class="section-block">
-      <ul class="categories">
-        <li>
-          <a href="category-lab.html">
-            <h2>实验</h2>
-            <p>自制工具和娱乐项目</p>
-          </a>
-        </li>
-        <li>
-          <a href="category-articles.html">
-            <h2>文章</h2>
-            <p>写过的长文章合集</p>
-          </a>
-        </li>
-        <li>
-          <a href="category-notes.html">
-            <h2>杂记</h2>
-            <p>碎片思考</p>
-          </a>
-        </li>
-      </ul>
-    </section>
-  </main>
-
+  <nav id="directory" aria-label="博客目录">
+    <a href="https://github.com/Thalzryn"><b>github/</b> GitHub <small>Thalzryn</small></a>
+    <a href="https://steamcommunity.com/id/thalzryn/"><b>steam/</b> Steam <small>Thalzryn</small></a>
+    <a href="articles.html"><b>articles/</b> 文章 <small>全部文章</small></a>
+    <a href="category-lab.html"><b>lab/</b> 实验 <small>自制工具和娱乐项目</small></a>
+    <a href="https://www.sewersld.com/"><b>sewersld/</b> 友链 <small>sewersld的神秘温暖小窝</small></a>
+    <a href="https://ambitionmjl9201.github.io/"><b>ambition/</b> 友链 <small>吾之野望的Blog</small></a>
+  </nav>
+</main>
 </body>
 </html>

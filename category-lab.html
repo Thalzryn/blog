@@ -2,45 +2,38 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>实验 - 星巡者Thalzryn 观测日志</title>
-  <link rel="icon" href="favicon.ico" type="image/x-icon">
-  <link rel="icon" href="favicon-32x32.png" type="image/png" sizes="32x32">
-  <link rel="icon" href="favicon-48x48.png" type="image/png" sizes="48x48">
-  <link rel="icon" href="favicon-192x192.png" type="image/png" sizes="192x192">
-  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>实验项目 · Thalzryn</title>
+  <meta name="description" content="星巡者 Thalzryn 的个人博客，收录文章和实验项目。">
+  <link rel="icon" href="https://img.thalzryn.com/favicon/favicon.ico" type="image/x-icon">
+  <link rel="icon" href="https://img.thalzryn.com/favicon/favicon-32x32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="https://img.thalzryn.com/favicon/favicon-48x48.png" type="image/png" sizes="48x48">
+  <link rel="icon" href="https://img.thalzryn.com/favicon/favicon-192x192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="https://img.thalzryn.com/favicon/apple-touch-icon.png">
   <link rel="stylesheet" href="assets/css/main.css">
-  <link rel="stylesheet" href="assets/css/article.css">
+  <script defer src="assets/js/blog.js"></script>
 </head>
-<body>
+<body data-mode="lab">
+<main class="terminal">
+  <header>Linux　tty2</header>
+  <div id="output" role="log" aria-label="终端记录" aria-live="polite"></div>
 
-  <nav>
-    <a href="index.html">← 主页</a>
+  <nav aria-label="返回上一级目录">
+    <a class="parent-link" href="index.html"><b>cd ..</b> 返回上一级目录</a>
   </nav>
+  <form id="prompt" hidden>
+    <label for="command">[guest@thalzryn /blog/lab]$</label>
+    <span class="entry">
+      <input id="command" aria-label="输入命令" placeholder=" " autocomplete="off"
+             autocapitalize="off" spellcheck="false" enterkeyhint="go">
+      <span class="cursor" aria-hidden="true"></span>
+    </span>
+  </form>
 
-  <main>
-    <section class="bio">
-      <h1>实验</h1>
-      <p>自制工具和娱乐项目</p>
-    </section>
-
-    <section class="section-block">
-      <h2 class="sub-title">Final Fantasy XIV</h2>
-      <ul class="post-list">
-        <li class="post-item">
-          <a href="lab/arcanaDivinationTrinity.html">奥秘卡占卜 三位一体</a>
-          <span class="time">2024.01.01</span>
-        </li>
-      </ul>
-      <h2 class="sub-title">Monster Hunter World</h2>
-      <ul class="post-list">
-        <li class="post-item">
-          <a href="lab/monsterhunterworlrollweaponmonster.html">随机武器怪物</a>
-          <span class="time">2024.01.01</span>
-        </li>
-      </ul>
-    </section>
-  </main>
-
+  <nav id="directory" aria-label="实验项目">
+    <a href="experiment.html?id=arcana"><b>arcana/</b> 奥秘卡占卜 <small>Final Fantasy XIV · 三位一体</small></a>
+    <a href="experiment.html?id=mhw"><b>mhw/</b> 随机武器怪物 <small>Monster Hunter World</small></a>
+  </nav>
+</main>
 </body>
 </html>
