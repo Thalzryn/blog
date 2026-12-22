@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>阅读文章 · Thalzryn</title>
+  <meta name="description" content="星巡者 Thalzryn 的个人博客，收录文章和实验项目。">
+  <link rel="icon" href="https://img.thalzryn.com/favicon/favicon.ico" type="image/x-icon">
+  <link rel="icon" href="https://img.thalzryn.com/favicon/favicon-32x32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="https://img.thalzryn.com/favicon/favicon-48x48.png" type="image/png" sizes="48x48">
+  <link rel="icon" href="https://img.thalzryn.com/favicon/favicon-192x192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="https://img.thalzryn.com/favicon/apple-touch-icon.png">
+  <link rel="stylesheet" href="assets/css/main.css">
+  <script defer src="assets/data/posts.js"></script>
+  <script defer src="assets/vendor/marked/marked.umd.js"></script>
+  <script defer src="assets/js/markdown.js"></script>
+  <script defer src="assets/js/blog.js"></script>
+</head>
+<body data-mode="read">
+<main class="terminal">
+  <header>Linux　tty2</header>
+  <nav class="reader-back" aria-label="返回上一级目录">
+    <a class="parent-link" href="articles.html"><b>cd ..</b></a>
+  </nav>
+  <div class="prompt" id="cat"></div>
+  <article id="post" aria-live="polite"></article>
+  <div id="output" role="log" aria-label="终端记录" aria-live="polite"></div>
+
+  <form id="prompt" hidden>
+    <label for="command">[guest@thalzryn /blog/articles]$</label>
+    <span class="entry">
+      <input id="command" aria-label="输入命令" placeholder=" " autocomplete="off"
+             autocapitalize="off" spellcheck="false" enterkeyhint="go">
+      <span class="cursor" aria-hidden="true"></span>
+    </span>
+  </form>
+
+<template id="sample">
+  <h1>在终端里读文章</h1>
+  <p>这是一篇离线排版示例。文章打开后，正文会直接出现在命令提示符下方。</p>
+  <figure>
+    <img src="assets/images/dragon.webp" alt="星巡者红龙标识" width="240">
+    <figcaption>星巡者 · Thalzryn</figcaption>
+  </figure>
+  <h2>代码块</h2>
+  <pre><code>fn main() {
+    println!("Hello, Thalzryn!");
+}</code></pre>
+  <p>返回上一级目录，请点击或输入 <code>cd ..</code>。</p>
+</template>
+</main>
+</body>
+</html>
