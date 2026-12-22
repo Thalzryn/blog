@@ -98,21 +98,18 @@
       article.append($('#sample').content.cloneNode(true));
       return;
     }
-    const url = new URL(post[4], local ? 'https://blog.thalzryn.com/' : location.href);
+    if (local) {
+      article.textContent = '请通过本地服务器预览 Markdown 文章。';
+      return;
+    }
     article.textContent = '正在读取文章…';
     try {
-      if (local || url.origin !== location.origin) throw Error();
+      const url = new URL(post[4], location.href);
+      if (url.origin !== location.origin || !/\.md$/i.test(url.pathname)) throw Error();
       const response = await fetch(url);
-      if (!response.ok || new URL(response.url).origin !== location.origin) throw Error();
-      const source = await response.text();
-      let body;
-      if (/\.md$/i.test(url.pathname)) {
-        body = renderMarkdown(source);
-      } else {
-        const doc = new DOMParser().parseFromString(source, 'text/html');
-        body = doc.querySelector('article') || doc.querySelector('main');
-      }
-      if (!body) throw Error();
+      if (!response.ok || new URL(response.url).origin !== location.origin ||
+          /^text\/html/i.test(response.headers.get('content-type') || '')) throw Error();
+      const body = renderMarkdown(await response.text());
       body.querySelectorAll('script,style,link,iframe,object,embed,form,button,nav').forEach(n => n.remove());
       for (const node of body.querySelectorAll('*')) {
         for (const attr of [...node.attributes]) {
@@ -135,11 +132,7 @@
       article.textContent = '';
       article.append(...body.childNodes);
     } catch {
-      const link = document.createElement('a');
-      link.textContent = post[1] + ' · ' + post[2];
-      link.href = url.href;
-      article.textContent = local ? '本地双击无法加载正文，请启动静态服务器或在线阅读　' : '无法读取正文，请打开原文　';
-      article.append(link);
+      article.textContent = '无法读取正文。';
     }
   }
 
