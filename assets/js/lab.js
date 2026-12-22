@@ -40,6 +40,7 @@ function createTool() {
     const heading = document.createElement('p');
     const link = document.createElement('a');
     link.href = 'https://blog.thalzryn.com/lab/' + original;
+    link.textContent = '原版工具';
     heading.append(title + '　', link);
     output.append(heading);
     const guide = document.createElement('dl');
@@ -50,7 +51,7 @@ function createTool() {
       ['逆位', '图案上下颠倒，对应六属性中拥有“灵极”神力的十二神。'],
       ['注', '《艾欧泽亚百科全书》并没有写出每张牌的含义，大部分牌义都是我自己脑补的。']
     ] : [
-      ['随机范围', '14种武器、71只怪物。勾选的怪物不会被抽到。'],
+      ['随机范围', '14 种武器、71 只怪物。勾选的怪物不会被抽到，取消勾选即可加入抽选。'],
       ['操作', '输入命令或点击顶部命令。结果前的数字是原列表中的编号。']
     ];
     for (const [name, text] of notes) {

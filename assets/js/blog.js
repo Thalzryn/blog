@@ -92,7 +92,7 @@
     }
     const label = '[guest@thalzryn ' + path + '/' + id + ']$';
     $('label').textContent = label;
-    $('#cat').textContent = label + ' cat README.md';
+    $('#cat').textContent = label + ' cat ' + (post[4].split('/').pop() || 'README.md');
     document.title = post[1] + ' · ' + post[2] + ' · 观测日志';
     if (local && id === 'demo') {
       article.append($('#sample').content.cloneNode(true));
@@ -104,27 +104,41 @@
       if (local || url.origin !== location.origin) throw Error();
       const response = await fetch(url);
       if (!response.ok || new URL(response.url).origin !== location.origin) throw Error();
-      const doc = new DOMParser().parseFromString(await response.text(), 'text/html');
-      const body = doc.querySelector('article') || doc.querySelector('main');
+      const source = await response.text();
+      let body;
+      if (/\.md$/i.test(url.pathname)) {
+        body = renderMarkdown(source);
+      } else {
+        const doc = new DOMParser().parseFromString(source, 'text/html');
+        body = doc.querySelector('article') || doc.querySelector('main');
+      }
       if (!body) throw Error();
       body.querySelectorAll('script,style,link,iframe,object,embed,form,button,nav').forEach(n => n.remove());
       for (const node of body.querySelectorAll('*')) {
         for (const attr of [...node.attributes]) {
           if (/^on|^(style|srcset|autofocus)$/i.test(attr.name)) node.removeAttribute(attr.name);
           if (['href', 'src', 'poster'].includes(attr.name) && !attr.value.startsWith('#')) {
-            const target = new URL(attr.value, response.url);
+            let target;
+            try { target = new URL(attr.value, response.url); }
+            catch { node.removeAttribute(attr.name); continue; }
+            const entry = posts.find(row => new URL(row[4], location.href).href === target.href);
+            if (attr.name === 'href' && entry) {
+              node.href = 'read.html?id=' + encodeURIComponent(entry[0]);
+              continue;
+            }
             if (['https:', 'http:', 'mailto:'].includes(target.protocol)) node.setAttribute(attr.name, target.href);
             else node.removeAttribute(attr.name);
           }
         }
       }
+      formatArticle(body);
       article.textContent = '';
       article.append(...body.childNodes);
     } catch {
       const link = document.createElement('a');
       link.textContent = post[1] + ' · ' + post[2];
       link.href = url.href;
-      article.textContent = local ? '离线包未包含原文，可在线阅读　' : '无法读取正文，请打开原文　';
+      article.textContent = local ? '本地双击无法加载正文，请启动静态服务器或在线阅读　' : '无法读取正文，请打开原文　';
       article.append(link);
     }
   }
